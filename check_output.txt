@@ -1,0 +1,8 @@
+PASS: reference sector, phase and modulus constants (exact fractions)
+3 direct and long, flow bounds PASS 0.834120447819776 0.282300416 0.8538561184855491
+4 direct and long, flow bounds PASS 0.79848216697851 0.5001075351 0.8905071928395502
+5 direct and long, flow bounds PASS 0.7672653287768957 0.663418736377252 0.9511906306229355
+6 direct and long, flow bounds PASS 0.7396473152199214 0.7960775307627149 0.9483059661143142
+7 long path bounds PASS
+8 long path bounds PASS
+PASS: six Rouche disks, angular sectors and k=3 cutoff

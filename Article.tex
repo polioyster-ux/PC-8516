@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{Extremal Potts zeros of generalized theta graphs with real antiferromagnetic edge weights}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{Draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $k\ge3$ paths join two terminals, with no shared internal vertices.
+Allow each edge of the Potts model its own weight in $[-1,0]$.
+We prove that the greatest possible distance of a partition-function zero
+from $1$ is the chromatic radius about $1$ of $K_{2,k}$. Equality requires
+every path to have length two and every weight to be $-1$.
+For $k\ge9$ the chromatic case is Physics Commons PC-8516, solved by Titov.
+We extend his sector comparison by controlling the response of a
+two-edge path to each coupling and the phase accumulated along longer paths.
+\end{abstract}
+
+\section{The extremal problem}
+For a graph $G=(V,E)$ and $0\le a_e\le1$ write
+\[
+ Z_G(q;\mathbf a)=\sum_{A\subseteq E}q^{c(A)}
+                  \prod_{e\in A}(-a_e),
+\]
+where $c(A)$ counts components of $(V,A)$ including isolated vertices.
+For positive integer $q$, expanding the product of factors
+$1-a_e{\bf1}_{\sigma_i=\sigma_j}$ and summing over spins gives this
+polynomial. Thus $a_e=1$ on every edge gives the chromatic polynomial
+$P_G$. In Potts terminology the edge weight is $-a_e$.
+
+\medskip\noindent
+\textbf{Theorem.} Fix $k\ge3$. Let $G$ consist of $k$ internally disjoint
+paths of positive lengths joining two distinct vertices. Put
+\[
+ R_k=\max\{|q-1|:P_{K_{2,k}}(q)=0\}.
+\]
+Every zero of $Z_G(q;\mathbf a)$ satisfies $|q-1|\le R_k$.
+Equality occurs only for $k$ paths of length two with all $a_e=1$.
+In that case exactly one conjugate pair lies on the boundary.
+
+\medskip
+Brown, Hickman, Sokal and Wagner \cite[Theorem 4.4]{B} established
+the chromatic extremum for $3\le k\le8$. Titov \cite{T} resolved the
+remaining chromatic problem \cite{PC}. We use his sector and reference
+root, recalling their derivation below. The issue for variable weights
+is that the path factors now have complex denominators depending on
+each edge. Even the phase of a long path changes with the weights.
+Titov also established the weighted extremum for arbitrary loopless
+graphs of sufficiently large corank \cite{W}. A theta graph here has
+corank $k-1$. Our result for this family gives an explicit range down
+to three paths. The small cases require separate estimates, including
+a joint modulus and phase comparison for three paths.
+
+\section{Path factors and the reference zero}
+Set $z=1/(q-1)=r e^{i\theta}$, with $0<r<1$ and $0\le\theta\le\pi$
+by conjugation. For a path $P$ of length $s$ put
+\[
+ D_P=\prod_{e\in P}(q-a_e),\qquad
+ t_P=\prod_{e\in P}\frac{-a_e z}{1+(1-a_e)z}.
+\]
+The transfer matrices $J-a_e I$, with $J$ the all-ones matrix,
+have eigenvalues $q-a_e$ on constants and $-a_e$ on their orthogonal
+complement. The diagonal and off-diagonal entries of their product are
+therefore
+\[
+ A_P=D_P(1+t_P/z)/q,\qquad B_P=D_P(1-t_P)/q .
+\]
+Summing over the terminal spins gives
+$Z_G=q(\prod_P A_P+(q-1)\prod_P B_P)$.
+These identities extend from integer $q\ge2$ by rational continuation.
+Since $|1+(1-a)z|\ge1-(1-a)r\ge a$, we have $|t_P|\le r^s$
+and $B_P\ne0$. A direct edge has $A_P/B_P=1-a_e$.
+If this vanishes there is no zero here. Otherwise let
+$F_P=\log(1-a_e)$ for a direct edge, and for $s\ge2$ let
+\[
+ F_P=\log(1+t_P/z)-\log(1-t_P)
+\]
+using logarithms zero at $z=0$. The equation $z\exp(\sum_P F_P)=-1$
+requires
+\begin{equation}
+ \sum_P\Re F_P=\log(1/r),\qquad
+ \theta+\sum_P\Im F_P\in(2\mathbb Z+1)\pi . \label{eq:test}
+\end{equation}
+
+For two unit couplings $F_P=-\log(1-z)=u+iv$.
+Write $c=11/20$, $T=\arccos c$, $b_0=\sin T$, $h=3/10$.
+In $0<r\le h$, $0\le\theta\le T$ we have, with $D=|1-z|^2$,
+\[
+ u=-\tfrac12\log D,\quad u_r=(\cos\theta-r)/D>0,\quad
+ v_\theta=r u_r,\quad v_r=\sin\theta/D\ge\sin\theta .
+\]
+Also $u$ decreases strictly with $\theta$ on $[0,\pi]$.
+
+\medskip\noindent
+For the remainder of Sections 2--5 assume $k\ge9$.
+
+\noindent\textbf{Reference pair \cite[Section 3]{T}.}
+There exist $0<r_*<h$ and $0<\theta_*<T$ satisfying
+\[
+ k u(r_*,\theta_*)=\log(1/r_*),\qquad
+ \theta_*+k v(r_*,\theta_*)=\pi .
+\]
+Indeed the first equation defines a continuous strictly increasing
+$r(\theta)$ on $[0,T]$, since $(1-2hc+h^2)^9=(19/25)^9<h^2$
+and $\log(1/r)$ diverges at zero. Thus $\theta+kv(r(\theta),\theta)$
+increases strictly from zero. To check its upper endpoint put $x=r(T)$.
+Since $u_r(r,T)\le c$ by $2c^2<1$, we have $ckx\ge\log(1/x)$.
+Hence $kx>19/8$, as otherwise $\log(1/x)\ge\log(72/19)>209/160$.
+Integrating $1/D\ge1+2rc-r^2$ gives
+$v(x,T)\ge b_0 x(1+cx-x^2/3)$. For $x\le1/5$ use
+$kx\ge\log(5)/c$, and for $x>1/5$ use the increasing quadratic factor.
+Consequently
+\[
+ T+kv(x,T)>
+ \frac{49}{50}+\frac{167}{200}
+ \min\left\{\frac{8}{5c},\frac{19}{8}(1+c/5-1/75)\right\}
+ >22/7>\pi .
+\]
+Here $49/50<T<1$ follows from the cosine series through degrees six
+and four respectively, and $b_0>167/200$ by squaring. Both logarithmic
+bounds, including $\log5>8/5$, follow by retaining terms $j=0,\ldots,5$
+in $2\sum_{j\ge0}((y-1)/(y+1))^{2j+1}/(2j+1)$ for $\log y$.
+
+\section{Two independently weighted edges}
+For couplings $a,b\in[0,1]$ set $L=1-a-b$, $U=(1-a)(1-b)$.
+Directly summing the spin at the middle vertex gives
+\[
+ F_P=\log(1+Uz)-\log(1+Lz)=\int_L^U\frac{z}{1+tz}\,dt .
+\]
+On the sector above we claim
+\begin{equation}
+ \Re F_P\le u,\qquad 0\le\Im F_P\le v . \label{eq:short}
+\end{equation}
+Indeed the imaginary integrand $r\sin\theta/|1+tz|^2$ is nonnegative
+and decreasing in $t\in[-1,1]$ since $\cos\theta>r$.
+The interval has length $ab\le1$. Moving it left to start at $-1$
+and extending it to $0$ gives the imaginary bound.
+
+For the real part we differentiate before estimating and obtain
+\[
+ \partial_a F_P=\frac{b z(1+(1-b)z)}{(1+Uz)(1+Lz)} .
+\]
+For $b>0$ the argument of this expression, taken as a sum of arguments,
+lies between zero and
+\[
+ \theta+(1-b)r+\frac{br}{1-r}
+ \le T+\frac{h}{1-h}<1+\frac37<\frac\pi2 .
+\]
+In fact $0\le U\le1-b$ and $L\le1$, and $\arg(1+tz)$ increases
+with real $t$ on $[-1,1]$, giving the lower bound. For the upper bound
+discard the nonnegative angle of $1+Uz$, use $\arctan y\le y$ for
+$y\ge0$, and note that $L\ge-b$. Thus the real part increases strictly
+in $a$ for $b>0$, and symmetrically in $b$ for $a>0$. A zero coupling
+gives $F_P=0$. This proves \eqref{eq:short} with strict real inequality
+unless $a=b=1$.
+
+For angles beyond the sector we also need that $\Re F_P$ is
+nonincreasing in $\theta$ throughout $[0,\pi]$. Its derivative with
+respect to $\cos\theta$ is
+\[
+ \frac{r(U-L)(1-ULr^2)}{|1+Uz|^2 |1+Lz|^2}\ge0 .
+\]
+This is positive when $ab>0$.
+
+\section{Long paths and exclusion of other zeros}
+Suppose $s\ge3$ and $0<r\le h$. The logarithmic series yields, at
+every angle,
+\[
+ |F_P|\le \frac{r^2}{1-r^2}+\frac{r^3}{1-r^3}
+ <\frac{71}{50}r^2<u(r,T).
+\]
+Indeed $y=2cr-r^2\ge4r/5$ implies
+$u(r,T)\ge y/2+y^2/4\ge2r/5+4r^2/25$.
+
+For the phase suppose $0\le\theta\le T$. We can omit the case
+$t_P=0$. Each denominator angle
+$\delta_e=\arg(1+(1-a_e)z)$ lies in $[0,\theta/2]$.
+To see this, rotate by $-\theta/2$ and use $(1-a_e)r<1$.
+Up to a real sign, $t_P/z$ and $t_P$ thus have phases
+$j\theta-\sum_e\delta_e$ for $j=s-1,s$ respectively, in $[0,j\theta]$.
+For any $\phi$ in this interval $|\sin\phi|\le j\sin\theta$,
+by applying $|\sin(jw)|\le j|\sin w|$ to $w=\phi/j$.
+Since $|\Im\log(1+w)|\le|\Im w|/(1-|w|)$ for $|w|<1$, we obtain
+\[
+ |\Im F_P|\le\sin\theta\sum_{j=s-1}^{s}\frac{j r^j}{1-r^j}
+ \le r\sin\theta\left(\frac{2r}{1-r^2}+\frac{3r^2}{1-r^3}\right)
+ \le r\sin\theta\le v .
+\]
+The summand decreases for $j\ge2$ by the ratio bound $3r/2<1$,
+and the parenthesis is less than one at $h$.
+
+
+\section{The boundary and the equality case}
+\noindent\textbf{Proof for $k\ge9$.}
+The reference pair gives a zero for $K_{2,k}$ by \eqref{eq:test}.
+Consider any zero with $r\le r_*$. Direct edges contribute nonpositive
+real logarithms. If $\theta<\theta_*$, the phase estimates give
+$|\theta+\sum_P\Im F_P|\le\theta+kv(r,\theta)<\pi$, impossible.
+If $\theta\ge\theta_*$, each two-edge real part is at most
+$u(r,\theta_*)\le u(r_*,\theta_*)$ by angular monotonicity and
+\eqref{eq:short}. All other lengths give a strict bound. Hence
+\[
+ \log(1/r)=\sum_P\Re F_P\le k u(r_*,\theta_*)=\log(1/r_*) .
+\]
+Equality forces $r=r_*$, $\theta=\theta_*$ and every path to have
+two unit couplings. Conjugation gives the second zero and $R_k=1/r_*$.
+\hfill$\square$
+
+\section{Reference zeros for three to eight paths}
+For $3\le k\le8$ we locate a root of $p(z)=(1-z)^k+z$ directly.
+The table specifies a centre $w=10^{-6}(X+iY)$ and an upper bound $H$
+on the modulus of the root. All terminating decimals denote rationals.
+\[
+\begin{array}{c|rrc}
+k&X&Y&H\\ \hline
+3&337641&562280&.656\\
+4&272864&430014&.510\\
+5&235116&352472&.424\\
+6&209333&300507&.367\\
+7&190142&262870&.325\\
+8&175074&234174&.293
+\end{array}
+\]
+With $\epsilon=10^{-5}$, substitution gives
+$|p(w)|<\epsilon/2$, $|p'(w)|>1$, $|1-w|<1$.
+On $|z-w|=\epsilon$ the terms of order at least two have total
+modulus at most $2^k\epsilon^2<\epsilon/2$. By Rouch\'e's theorem
+there is one root $z_*=r_*e^{i\theta_*}$ inside. The disk bounds give
+$r_*<H$, $\cos\theta_*>1/2$ and, for $k\ge4$, $\Re z_*>H^2$.
+For $k=3$ we have
+\[
+ .655<r_*<.656,\qquad \cos\theta_*<.52,\qquad |1-z_*|<20/23 .
+\]
+These comparisons use $|w|\pm\epsilon$ and $\Re w\pm\epsilon$.
+As $0<v_*=v(r_*,\theta_*)\le\arcsin H\le\pi H/2$ and $kH<4$,
+the positive odd multiple $\theta_*+kv_*$ is less than $3\pi$,
+hence equals $\pi$. Write $u_*=u(r_*,\theta_*)=\log(1/r_*)/k$.
+
+\section{Removing long paths for small path counts}
+Throughout take $r\le r_*$. For $k=7,8$ each path of length at
+least three satisfies
+\[
+ \Re F_P\le\log\frac{1+H^2}{1-H^3}<\frac{\log(1/H)}k<u_*,
+ \qquad
+ |\Im F_P|\le\frac{H^2}{1-H^2}+\frac{H^3}{1-H^3}<1/4<v_* .
+\]
+Here $\theta_*<\pi/3$. The first strict comparison follows by raising
+to power $k$ and multiplying by $H$.
+
+Now suppose $3\le k\le6$ and at least one path has length at least
+three. We exclude a zero outright. First suppose there are no direct
+edges. Clearing the terminal equation gives
+\[
+ z\prod_P(1+t_P/z)+\prod_P(1-t_P)=0.
+\]
+After division by $1+z$ the constant is one, linear terms cancel,
+and a product on $j\ge2$ paths has coefficient
+\[
+ z^{1-j}\sum_{\ell=0}^{j-2}(-z)^\ell .
+\]
+Let $C_j=\sum_{\ell=0}^{j-2}H^\ell$. For $k=6$ and
+$\cos\theta\ge0$ replace $C_3$ by $1.07$, since
+$|1-z|\le\sqrt{1+H^2}<1.07$. Mark one long path.
+Separating subsets according to whether they contain the mark,
+the nonconstant terms have total modulus bounded by
+\[
+ B=\sum_{j=2}^k C_j H^{j+1}
+ \left[\binom{k-1}{j}+H\binom{k-1}{j-1}\right]<1 .
+\]
+The bounds for $k=3,4,5,6$ respectively are $.854,.891,.952,.949$
+with the indicated replacement for six. For $k=6$, $\cos\theta<0$,
+a two-edge ratio has modulus at most $\sqrt{1+H^2}$ by angular
+monotonicity at $\pi/2$. Longer paths satisfy
+\[
+ |A_P/B_P|\le 1+\frac{H^2\sqrt{1+H^2}}{1-H^3}<1.16
+\]
+by subtracting one from the ratio. Thus $H(1.16)^6<1$ suffices.
+
+If there are direct edges, combine their ratios into $d\in[0,1]$.
+In the cleared equation on the other paths the first product now
+has prefactor $dz$. Its left side is the interpolation between the
+expressions at $d=0$ and $d=1$, with constant $1+dz$.
+At zero the nonconstant terms are bounded in total by
+$X_0=(1+H^2)^{k-2}(1+H^3)-1$, using the marked long path.
+At one, before division, they are bounded by $|1+z|Y_0$ where
+\[
+ Y_0=\sum_{j=2}^{k-1}\binom{k-1}j H^{j+1}
+ \sum_{\ell=0}^{j-2}H^\ell .
+\]
+Substitution for each of the four rows gives $X_0<1$ and
+$Y_0^2<1-H^2$. Projecting $1+dz=(1-d)+d(1+z)$ onto the real axis
+gives
+\[
+ |1+dz|\ge(1-d)+d|1+z|\sqrt{1-H^2}
+ >(1-d)X_0+d|1+z|Y_0 ,
+\]
+since $|\arg(1+z)|\le\arcsin H$. This excludes cancellation.
+
+\section{Short paths at the remaining angles}
+The integral formula in Section 3 gives $0\le\Im F_P\le v$ whenever
+$\cos\theta\ge r$. We need a slightly wider range. If
+$2\cos\theta\ge r$, set $\delta(t)=\arg(1+tz)$. Then
+$\delta'(t)=r\sin\theta/|1+tz|^2$ is at least $r\sin\theta$
+on $[-1,0]$ and at most that value on $[0,1]$. Thus
+$\delta(1-b)\le\delta(-b)-\delta(-1)$. For $b>0$, the derivative
+from Section 3 consequently satisfies
+\[
+ 0\le\arg\partial_a F_P
+ =\theta+\delta(1-b)-\delta(U)-\delta(L)
+ \le\theta-\delta(-1)=\theta+v<\pi
+\]
+in the first quadrant. The lower bound follows from $U\le1-b$
+and $\delta(L)\le\theta$. The imaginary part therefore increases
+with either coupling. When $\cos\theta>r$, the upper bound is below
+$\pi/2$ since $e^{i\theta}/(1-z)$ has real part
+$(\cos\theta-r)/D$. Thus the real part also increases strictly
+when the other coupling is positive.
+
+For $4\le k\le8$ we have $\cos\theta_*>H$. At $\theta<\theta_*$
+the phase is too small in absolute value, as every short path
+contributes at most $v_*$ and every remaining long path contributes
+strictly less. At $\theta\ge\theta_*$ angular monotonicity bounds
+each two-edge real part by $u(r,\theta_*)\le u_*$. All remaining
+lengths contribute strictly less. As in Section 5 this proves the
+claim including equality.
+
+\subsection*{Three paths}
+Only direct edges and two-edge paths remain. For $\theta<\theta_*$
+we have $2\cos\theta>r$, so the imaginary comparison applies.
+The function $\theta+3v(r,\theta)$ increases up to $\theta_*$,
+since its derivative is $(1+r\cos\theta-2r^2)/D>0$ there.
+Increasing $r$ to $r_*$ then gives the required phase exclusion.
+
+Set $\beta=\arccos(.37)$. For $\theta\ge\beta$ each two-edge ratio
+has modulus less than $23/20$ already at $\beta$. Indeed if $L<0$
+use $U\le(1+L)^2/4$. For $L\le-1/4$ take $U\le9/64$ and
+$|1+Lz|^2\ge1-.37^2$. For $-1/4<L<0$ take $U\le1/4$ and
+$|1+Lz|^2\ge1-.37H/2$. In each case divide
+$1+2(.37)UH+U^2H^2$ by the stated lower bound to get less than
+$(23/20)^2$. If $L\ge0$ then $ab\le1/4$. At $\beta$ the real
+integrand in Section 3 is at most $r/(2\sin\beta)$ by
+$2xy\le x^2+y^2$ applied to $x=\cos\beta+tr$, $y=\sin\beta$.
+Thus $\Re F_P\le H/(8\sin\beta)<1/10<\log(23/20)$.
+Angular monotonicity and $u_*>\log(23/20)$ finish this range.
+
+On $[\theta_*,\beta]$ put $\lambda=2/5$ and $J(F)=\Re F+\lambda\Im F$.
+Here $\sin\theta>.85$ and
+$\cos\theta-r+\lambda\sin\theta\ge .37-H+.85\lambda>0$.
+Hence $J$ is positive on nonzero vectors of arguments between zero
+and $\theta+v$, by checking both endpoints. The derivative comparison
+therefore gives $J(F_P)\le u+\lambda v$, strictly unless both
+couplings equal one. This also holds strictly for direct edges since
+$D<1$. The phase must equal $\pi$, as it is positive and at most
+$\pi/2+3\arcsin H<3\pi$. Equation \eqref{eq:test} requires
+\[
+ 0\le f(r,\theta)=u+\lambda v+
+       \tfrac13(\log r+\lambda(\theta-\pi)).
+\]
+But $f_r=(\cos\theta-r+\lambda\sin\theta)/D+1/(3r)>0$.
+At $r=r_*$ we have $\cos\theta\le.52<r_*$ and $D<1$, so
+\[
+ f_\theta(r_*,\theta)=
+ \frac{r_*(-\sin\theta+\lambda(\cos\theta-r_*))}{D}+\lambda/3
+ <-.655(.85)+\lambda/3<0 .
+\]
+Thus $f\le f(r_*,\theta_*)=0$, forcing the reference pair and
+unit couplings throughout. This completes the proof for all $k\ge3$.
+\hfill$\square$
+
+\newpage
+\section{Consequences}
+\noindent\textbf{Corollary.} Suppose exactly $m\ge7$ paths have length at least
+two and have $a_e>0$ on every edge. Allow arbitrarily many additional
+direct edges and paths containing a zero coupling. Then every zero
+satisfies $|q-1|\le R_m$. The bound is attained precisely when the
+$m$ specified paths have length two with unit couplings and every
+direct edge has zero coupling.
+
+\medskip\noindent
+\textit{Proof.} Use the reference pair for $m$. On a path of length
+at least two a single zero coupling makes $t_P=0$, so that the two
+terminal conditions have equal weight. Such paths contribute zero
+to both sums in \eqref{eq:test}. A direct edge of unit coupling
+excludes all zeros in $|q-1|>1$. Every other direct edge leaves the
+phase unchanged and adds $\log(1-a_e)\le0$ to the real sum. For $m\ge7$ the same comparisons apply with $m$ terms.
+Equality requires
+all the added logarithms to vanish. Conversely, when they vanish the
+reference zero persists because all $B_P$ are nonzero there.
+\hfill$\square$
+
+\paragraph{Chromatic specialization.}
+When every $a_e=1$, a direct edge excludes any competing zero outside
+the unit disk. Otherwise $m=k$. In particular the radius asked for
+in PC-8516 can be specified without enumerating any subdivisions.
+It is the reciprocal of the smallest modulus of a root of
+\[
+ (1-z)^k+z=0,
+\]
+since this is the terminal equation for $K_{2,k}$ in $|z|<1$.
+The proof identifies the two roots of least modulus as
+$r_*\exp(\pm i\theta_*)$.
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{check.py} verifies the rational inequalities,
+including the six disks of Section 6 and the subset sums of Section 7.
+It uses integer fractions throughout the comparisons. The printed
+decimals for the sums are for orientation only.
+As a separate check, \texttt{crosscheck.py} constructs polynomials
+in $x=q-1$ without using logarithms. Starting at $(f,g)=(1,0)$,
+extending a path by an edge of coupling $a$ sends its equal and
+unequal terminal entries to
+\[
+ ((1-a)f+xg,\ f+(x-a)g).
+\]
+This follows by summing the spin adjacent to the new endpoint.
+The program clears a factor of four per edge for quarter-integer
+couplings and tests 40 examples for each $3\le k\le10$.
+The finite tests supplement the proof, which covers arbitrary
+real couplings in the stated interval.
+
+\begin{thebibliography}{9}
+\bibitem{B} J. Brown, C. Hickman, A. D. Sokal and D. G. Wagner,
+\href{https://arxiv.org/abs/math/0012033}{On the chromatic roots of generalized theta graphs},
+J. Combin. Theory Ser. B \textbf{83} (2001), 272--297.
+\bibitem{T} D. Titov,
+\href{https://github.com/DTitovAI/physics-commons-research/blob/6df8c0b1c3f7c40445dcedd6817be54d3c84e191/pc-8516-theta-sector/proof.md}{A modulus and argument comparison for generalized theta graphs},
+Physics Commons \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6955}{submission 6955}.
+\bibitem{W} D. Titov,
+\href{https://github.com/DTitovAI/physics-commons-research/blob/7f83e4dc97db65e42063f19da89f857f4bf71c64/pc-8517-weighted-corank/proof.md}{Extremal Potts zeros at fixed corank in two edge-weight domains},
+Physics Commons \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6956}{submission 6956}.
+\bibitem{PC} Physics Commons,
+\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-8516}{PC-8516}, extremal chromatic zeros of generalized theta graphs.
+\end{thebibliography}
+\end{document}
